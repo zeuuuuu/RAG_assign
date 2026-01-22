@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Assistant – RAG Q&A</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+    <div class="app">
+        <header>
+            <h1>PDF Assistant</h1>
+            <button id="theme-toggle" aria-label="Toggle theme">Toggle</button>
+        </header>
+
+        <div class="main-layout">
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar">
+                <div class="upload-section">
+                    <input type="file" id="pdf-upload" accept=".pdf" multiple hidden />
+                    <label for="pdf-upload" class="upload-btn">Upload PDFs</label>
+                </div>
+
+                <div id="file-list" class="file-list"></div>
+            </aside>
+
+            <!-- RIGHT CHAT AREA -->
+            <main class="chat-area">
+                <!-- Empty State -->
+                <div id="no-pdfs" class="no-data">
+                    <h2>No PDFs uploaded yet</h2>
+                    <p>Upload your documents from the left panel to start asking questions!</p>
+                </div>
+
+                <!-- Chat (hidden until PDFs exist) -->
+                <section id="chat-main" class="chat-main">
+                    <div class="chat-container">
+                        <div id="chat" class="chat">
+                            <div class="message assistant welcome">
+                                <div class="avatar">AI</div>
+                                <div class="content">
+                                    <p>Hello! You can now ask me anything about your uploaded PDFs.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sources Panel -->
+                        <aside id="sources-panel" class="sources-panel hidden">
+                            <h3>Sources</h3>
+                            <div id="sources-list"></div>
+                        </aside>
+                    </div>
+
+                    <!-- Input -->
+                    <div class="input-area">
+                        <div class="input-wrapper">
+                            <textarea id="question" placeholder="Ask a question about your PDFs..." rows="1"></textarea>
+                            <button id="send-btn">Send</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
